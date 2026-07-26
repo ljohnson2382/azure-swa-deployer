@@ -10,6 +10,9 @@ azure-swa-deployer/
 │   ├── staticwebapp.bicep      # Main Bicep template for Static Web App
 │   ├── parameters.json         # Sample parameter file
 │   └── deploy.ps1             # PowerShell deployment script
+├── scripts/
+│   ├── deploy-swa.sh          # One-command infra + app deployment
+│   └── deploy-swa-prod.sh     # Production deploy wrapper with confirmation
 ├── .github/
 │   ├── workflows/
 │   │   └── deploy-infra.yml   # GitHub Actions deployment workflow
@@ -139,6 +142,48 @@ To deploy for a new client:
 Be sure to validate with `-WhatIf` before performing a production deployment.
 
 ## 🖥️ Local Deployment
+
+### One-Command Deploy Script
+
+Use the shell script to provision/update infrastructure, sync SWA deploy token to GitHub secrets, run app deployment workflow, and print the live URL.
+
+```bash
+./scripts/deploy-swa.sh
+```
+
+Optional arguments:
+
+```bash
+./scripts/deploy-swa.sh <environment> <client> <location>
+```
+
+Examples:
+
+```bash
+./scripts/deploy-swa.sh dev itzipper "East US 2"
+./scripts/deploy-swa.sh prod itzipper "East US 2"
+```
+
+### Safer Production Deploy Wrapper
+
+Use the production wrapper for an explicit confirmation prompt:
+
+```bash
+./scripts/deploy-swa-prod.sh
+```
+
+Optional arguments:
+
+```bash
+./scripts/deploy-swa-prod.sh <client> <location> [--yes]
+```
+
+Examples:
+
+```bash
+./scripts/deploy-swa-prod.sh itzipper "East US 2"
+./scripts/deploy-swa-prod.sh itzipper "East US 2" --yes
+```
 
 ### Using PowerShell Script
 
